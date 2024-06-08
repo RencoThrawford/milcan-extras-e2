@@ -1,0 +1,45 @@
+@name milPlanar
+@inputs [MILCAN]:table
+@persist [VERSION]:string
+@trigger [MILCAN]
+#[
+///// CREDITS \\\\\
+E2 By:
+    Renco - Everything
+
+
+
+///// VERSION LOG \\\\\\
+V0 (2024-06-08):
+    Initial Development
+
+
+
+///// USAGE \\\\\
+Cam Settings -
+    Coordinates local to parent - TRUE
+    Client side movement - TRUE
+    Free movement - FALSE
+    Localized movement - FALSE
+    Client side zooming - FALSE
+    Auto Un-Clip - TRUE
+    Auto un-clip ignores water - TRUE
+    Draw player - TRUE
+    Draw parent - FALSE
+
+
+
+//// MILCAN \\\\
+// MILCAN INPUTS \\
+// MILCAN OUTPUTS \\
+]#
+
+
+#///// INIT \\\\\#
+if(duped()|dupefinished()) {reset()}
+if(first())
+{
+    #// VERSION \\#
+    VERSION = "v0"
+    setName("milPlanar "+VERSION)
+}
