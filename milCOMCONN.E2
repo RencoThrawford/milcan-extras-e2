@@ -22,14 +22,19 @@ Aimpos "AIMPOS" [VECTOR] - Position we're aiming at.
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
-    FREQUENCY_UPDATE = 100 # Default: 100
+    #// SETTINGS \\#
+    #/ FREQUENCIES \#
+    # You really shouldn't mess with these.
+    FREQUENCY_UPDATE = 100 # Default: 100 Sets the computers Pitch and Yaw to face the Aimpos.
 
 
 
+    #// INIT \\#
     COMPUTERE = Computer:entity()
 
 
 
+    #// FUNCTIONS \\#
     #[Grabs everything from the bus and stores it in global variables.
     ]#
     function void milCANIn()
@@ -42,6 +47,7 @@ if(first())
 
 
 
+    #// FINAL \\#
     timer("update", FREQUENCY_UPDATE)
 }
 
