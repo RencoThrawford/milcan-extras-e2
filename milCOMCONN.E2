@@ -1,0 +1,24 @@
+@name milCOMCONN
+@inputs [MILCAN]:table [Computer]:wirelink
+@trigger [MILCAN]
+@model models/acf/core/t_gyro.mdl
+#[
+///// CREDITS \\\\\
+E2 By:
+    Renco - Everything
+
+
+
+///// MILCAN \\\\\
+// MILCAN INPUTS \\
+Aimpos "AIMPOS" [VECTOR] - Position we're aiming at.
+Gunner "GUNNER" [ENTITY] - Player controlling the turret(s).
+]#
+
+
+#///// INIT \\\\\#
+if(duped()|dupefinished()) {reset()}
+if(first())
+{
+
+}
