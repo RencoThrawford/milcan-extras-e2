@@ -57,7 +57,7 @@ elseif(clk("update"))
 {
     timer("update", FREQUENCY_UPDATE)
 
-    local Heading = COMPTUERE:heading(Aimpos)
+    local Heading = COMPUTERE:heading(Aimpos)
     Computer["Pitch", number] = Heading[1]
     Computer["Yaw", number] = Heading[2]
 }
