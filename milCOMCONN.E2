@@ -1,5 +1,6 @@
 @name milCOMCONN
 @inputs [MILCAN]:table [Computer]:wirelink
+@persist [Aimpos]:vector 
 @trigger [MILCAN]
 @model models/acf/core/t_gyro.mdl
 #[
@@ -12,7 +13,6 @@ E2 By:
 ///// MILCAN \\\\\
 // MILCAN INPUTS \\
 Aimpos "AIMPOS" [VECTOR] - Position we're aiming at.
-Gunner "GUNNER" [ENTITY] - Player controlling the turret(s).
 ]#
 
 
@@ -20,5 +20,17 @@ Gunner "GUNNER" [ENTITY] - Player controlling the turret(s).
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
-
+    #[Grabs everything from the bus and stores it in global variables.
+    ]#
+    function void milCANIn()
+    {
+        if(->MILCAN)
+        {
+            Aimpos = MILCAN["AIMPOS",vector]
+        }
+    }
 }
+
+
+
+milCANIn()
