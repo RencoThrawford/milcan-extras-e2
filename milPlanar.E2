@@ -1,5 +1,6 @@
 @name milPlanar
-@inputs [MILCAN]:table
+@inputs [MILCAN]:table [Base]:entity [Cam]:wirelink
+@inputs [LeftAileronRef LeftAileron]:entity [RightAileronRef RightAileron]:entity [TailRef Tailplane]:entity [RudderRef Rudder]:entity
 @persist [VERSION]:string
 @trigger [MILCAN]
 #[
