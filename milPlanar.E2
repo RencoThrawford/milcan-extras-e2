@@ -47,6 +47,8 @@ if(first())
     local OFFSET_LEFTTAILPLANE = vec(0, 12, 0) # Default: 
     local OFFSET_RIGHTTAILPLANE = vec(0, 12, 0) # Default: 
 
+    local OFFSET_RUDDER = vec(0, 15, 0) # Default: vec(0, 15, 0)
+
     DEBUG = 1 # Default: 0
 
 
@@ -77,6 +79,13 @@ if(first())
         if(->TailRRef & ->TailplaneR)
         {
             holoCreate(Index, TailplaneR:toWorld(OFFSET_RIGHTTAILPLANE), DEBUG ? vec(0.5) : vec(0), TailRRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
+            holoParent(Index, Base)
+            Index++
+        }
+
+        if(->RudderRef & ->Rudder)
+        {
+            holoCreate(Index, Rudder:toWorld(OFFSET_RUDDER), DEBUG ? vec(0.5) : vec(0), RudderRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
             holoParent(Index, Base)
             Index++
         }
