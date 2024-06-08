@@ -44,8 +44,8 @@ if(first())
     local OFFSET_LEFTAILERON = vec(0, 9, 0) # Default: vec(0, 9, 0)
     local OFFSET_RIGHTAILERON = vec(0, 9, 0) # Default: vec(0, 9, 0)
 
-    local OFFSET_LEFTTAILPLANE = vec(0, 12, 0) # Default: 
-    local OFFSET_RIGHTTAILPLANE = vec(0, 12, 0) # Default: 
+    local OFFSET_LEFTTAILPLANE = vec(0, 12, 0) # Default: vec(0, 12, 0)
+    local OFFSET_RIGHTTAILPLANE = vec(0, 12, 0) # Default: vec(0, 12, 0)
 
     local OFFSET_RUDDER = vec(0, 15, 0) # Default: vec(0, 15, 0)
 
