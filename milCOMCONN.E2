@@ -1,6 +1,8 @@
 @name milCOMCONN
 @inputs [MILCAN]:table [Computer]:wirelink
-@persist [Aimpos]:vector 
+@persist [Aimpos]:vector
+@persist [FREQUENCY_UPDATE]:number
+@persist [COMPUTERE]:entity
 @trigger [MILCAN]
 @model models/acf/core/t_gyro.mdl
 #[
@@ -20,6 +22,14 @@ Aimpos "AIMPOS" [VECTOR] - Position we're aiming at.
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    FREQUENCY_UPDATE = 100 # Default: 100
+
+
+
+    COMPUTERE = Computer:entity()
+
+
+
     #[Grabs everything from the bus and stores it in global variables.
     ]#
     function void milCANIn()
@@ -29,6 +39,21 @@ if(first())
             Aimpos = MILCAN["AIMPOS",vector]
         }
     }
+
+
+
+    timer("update", FREQUENCY_UPDATE)
+}
+
+
+
+elseif(clk("update"))
+{
+    timer("update", FREQUENCY_UPDATE)
+
+    local Heading = COMPTUERE:heading(Aimpos)
+    Computer["Pitch", number] = Heading[1]
+    Computer["Yaw", number] = Heading[2]
 }
 
 
