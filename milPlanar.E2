@@ -1,6 +1,7 @@
 @name milPlanar
 @inputs [MILCAN]:table [Base Seat]:entity [Cam]:wirelink
 @inputs [LeftAileronRef LeftAileron]:entity [RightAileronRef RightAileron]:entity [TailLRef TailRRef TailplaneL TailplaneR]:entity [RudderRef Rudder]:entity
+@persist [DEBUG]:number
 @persist [VERSION]:string
 @trigger [MILCAN]
 #[
@@ -40,6 +41,30 @@ Cam Settings -
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    local OFFSET_LEFTAILERON = vec(0, 9, 0) # Default: vec(0, 9, 0)
+    local OFFSET_RIGHTAILERON = vec(0, 9, 0) # Default: vec(0, 9, 0)
+
+    DEBUG = 1 # Default: 0
+
+
+    local Index = 1
+    if(->Base)
+    {
+        if(->LeftAileronRef & ->LeftAileron)
+        {
+            holoCreate(Index, LeftAileron:toWorld(OFFSET_LEFTAILERON), DEBUG ? vec(0.5) : vec(0), LeftAileronRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
+            holoParent(Index, Base)
+            Index++
+        }
+
+        if(->RightAileronRef & ->RightAileron)
+        {
+            holoCreate(Index, RightAileron:toWorld(OFFSET_RIGHTAILERON), DEBUG ? vec(0.5) : vec(0), RightAileronRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
+            holoParent(Index, Base)
+            Index++
+        }
+    }
+
     #// VERSION \\#
     VERSION = "v0"
     setName("milPlanar "+VERSION)
