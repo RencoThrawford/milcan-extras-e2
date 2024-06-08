@@ -1,8 +1,8 @@
 @name milCOMCONN
-@inputs [MILCAN]:table [Computer]:wirelink
-@persist [Aimpos]:vector
-@persist [FREQUENCY_UPDATE]:number
-@persist [COMPUTERE]:entity
+@inputs [MILCAN]:table [Computer]:wirelink # Generic Inputers
+@persist [Aimpos]:vector # MILCAN Input
+@persist [FREQUENCY_UPDATE]:number # Update Frequency
+@persist [COMPUTERE]:entity # Global Variable
 @trigger [MILCAN]
 @model models/acf/core/t_gyro.mdl
 #[
