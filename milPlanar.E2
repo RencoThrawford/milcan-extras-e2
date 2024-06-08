@@ -44,6 +44,9 @@ if(first())
     local OFFSET_LEFTAILERON = vec(0, 9, 0) # Default: vec(0, 9, 0)
     local OFFSET_RIGHTAILERON = vec(0, 9, 0) # Default: vec(0, 9, 0)
 
+    local OFFSET_LEFTTAILPLANE = vec(0, 12, 0) # Default: 
+    local OFFSET_RIGHTTAILPLANE = vec(0, 12, 0) # Default: 
+
     DEBUG = 1 # Default: 0
 
 
@@ -60,6 +63,20 @@ if(first())
         if(->RightAileronRef & ->RightAileron)
         {
             holoCreate(Index, RightAileron:toWorld(OFFSET_RIGHTAILERON), DEBUG ? vec(0.5) : vec(0), RightAileronRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
+            holoParent(Index, Base)
+            Index++
+        }
+
+        if(->TailLRef & ->TailplaneL)
+        {
+            holoCreate(Index, TailplaneL:toWorld(OFFSET_LEFTTAILPLANE), DEBUG ? vec(0.5) : vec(0), TailLRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
+            holoParent(Index, Base)
+            Index++
+        }
+
+        if(->TailRRef & ->TailplaneR)
+        {
+            holoCreate(Index, TailplaneR:toWorld(OFFSET_RIGHTTAILPLANE), DEBUG ? vec(0.5) : vec(0), TailRRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
             holoParent(Index, Base)
             Index++
         }
