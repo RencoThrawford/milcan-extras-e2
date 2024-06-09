@@ -2,9 +2,11 @@
 @inputs [MILCAN]:table [Base Seat]:entity [Cam]:wirelink
 @inputs [LeftAileronRef LeftAileron]:entity [RightAileronRef RightAileron]:entity [TailLRef TailRRef TailplaneL TailplaneR]:entity [RudderRef Rudder]:entity
 @persist [Aimpos]:vector [Gunner]:entity
+@persist [Operator]:entity
 @persist [LAI RAI TALI TARI RI]:number
 @persist [DEBUG]:number
 @persist [VERSION]:string
+@persist [FREQUENCY_OPERATOR_QUERY]:number
 @trigger [MILCAN]
 #[
 ///// CREDITS \\\\\
@@ -52,6 +54,13 @@ if(first())
     local OFFSET_RUDDER = vec(0, 15, 0) # Default: vec(0, 15, 0)
 
     DEBUG = 1 # Default: 0
+
+    FREQUENCY_OPERATOR_QUERY = 1000 # Default: 1000 Queries the Pilot set and MILCAN for an operator.
+
+
+
+    Operator = Seat:driver()
+
 
 
     local Index = 1
@@ -113,9 +122,22 @@ if(first())
 
 
 
+    #// FINALIZATION \\#
+    timer("operator_query", FREQUENCY_OPERATOR_QUERY)
+
+
+
     #// VERSION \\#
     VERSION = "v0"
     setName("milPlanar "+VERSION)
+}
+
+
+
+elseif(clk("operator_query"))
+{
+    timer("operator_query", Operator ? FREQUENCY_OPERATOR_QUERY : FREQUENCY_OPERATOR_QUERY >> 1)
+    Operator = Seat:driver() ? Seat:driver() : Gunner
 }
 
 
