@@ -4,7 +4,7 @@
 @persist [Aimpos]:vector [Gunner]:entity
 @persist [WS AD LR TH]:number [Pitch Roll Yaw Thrust]:number [Safety Started]:number [Operator]:entity
 @persist [LAI RAI TALI TARI RI]:number
-@persist [SMOOTHER DEBUG]:number [DEPLOY_LEFTAILERON DEPLOY_RIGHTAILERON DEPLOY_LEFTTAILPLANE DEPLOY_RIGHTTAILPLANE DEPLOY_RUDDER]:angle
+@persist [SMOOTHER THRUST DEBUG]:number [DEPLOY_LEFTAILERON DEPLOY_RIGHTAILERON DEPLOY_LEFTTAILPLANE DEPLOY_RIGHTTAILPLANE DEPLOY_RUDDER]:angle
 @persist [VERSION]:string
 @persist [FREQUENCY_OPERATOR_QUERY FREQUENCY_CONTROL]:number
 @trigger [MILCAN]
@@ -62,6 +62,8 @@ if(first())
     DEPLOY_RIGHTTAILPLANE = ang(45, 0, 0) # Default: ang(45, 0, 0)
 
     DEPLOY_RUDDER = ang(0, 0, 45) # Default: ang(0, 0, 45)
+
+    THRUST = 60 # Default: 60
 
     DEBUG = 1 # Default: 0
 
@@ -162,6 +164,8 @@ elseif(clk("control"))
     holoAng(TALI, TailLRef:toWorld(DEPLOY_LEFTTAILPLANE*Pitch))
     holoAng(TARI, TailRRef:toWorld(DEPLOY_RIGHTTAILPLANE*Pitch))
     holoAng(RI, RudderRef:toWorld(DEPLOY_RUDDER*Yaw))
+
+    Base:applyForce((Base:forward()*Base:mass())*THRUST)
 }
 
 
