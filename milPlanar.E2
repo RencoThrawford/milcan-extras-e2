@@ -4,7 +4,7 @@
 @persist [Aimpos]:vector [Gunner]:entity
 @persist [WS AD LR TH]:number [Pitch Roll Yaw Thrust]:number [Safety Started]:number [Operator]:entity
 @persist [LAI RAI TALI TARI RI]:number
-@persist [SMOOTHER DEBUG]:number
+@persist [SMOOTHER DEBUG]:number [DEPLOY_LEFTAILERON DEPLOY_RIGHTAILERON DEPLOY_LEFTTAILPLANE DEPLOY_RIGHTTAILPLANE DEPLOY_RUDDER]:angle
 @persist [VERSION]:string
 @persist [FREQUENCY_OPERATOR_QUERY FREQUENCY_CONTROL]:number
 @trigger [MILCAN]
@@ -54,6 +54,14 @@ if(first())
     local OFFSET_RIGHTTAILPLANE = vec(0, 12, 0) # Default: vec(0, 12, 0)
 
     local OFFSET_RUDDER = vec(0, 15, 0) # Default: vec(0, 15, 0)
+
+    DEPLOY_LEFTAILERON = ang(0, 0, 45)   # Default: ang(0, 0, 45)
+    DEPLOY_RIGHTAILERON = ang(0, 0, -45) # Default: ang(0, 0, -45)
+
+    DEPLOY_LEFTTAILPLANE = ang(45, 0, 0) # Default: ang(45, 0, 0)
+    DEPLOY_RIGHTTAILPLANE = ang(45, 0, 0) # Default: ang(45, 0, 0)
+
+    DEPLOY_RUDDER = ang(0, 0, 45) # Default: ang(0, 0, 45)
 
     DEBUG = 1 # Default: 0
 
@@ -148,6 +156,12 @@ elseif(clk("control"))
     Pitch += clamp(WS-Pitch, -SMOOTHER, SMOOTHER)
     Yaw += clamp(LR-Yaw, -SMOOTHER, SMOOTHER)
     Roll += clamp(AD-Roll, -SMOOTHER, SMOOTHER)
+
+    holoAng(LAI, LeftAileronRef:toWorld(DEPLOY_LEFTAILERON*Roll))
+    holoAng(RAI, RightAileronRef:toWorld(DEPLOY_RIGHTAILERON*Roll))
+    holoAng(TALI, TailLRef:toWorld(DEPLOY_LEFTTAILPLANE*Pitch))
+    holoAng(TARI, TailRRef:toWorld(DEPLOY_RIGHTTAILPLANE*Pitch))
+    holoAng(RI, RudderRef:toWorld(DEPLOY_RUDDER*Yaw))
 }
 
 
