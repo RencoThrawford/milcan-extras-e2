@@ -2,7 +2,7 @@
 @inputs [MILCAN]:table [Base Seat]:entity [Cam]:wirelink
 @inputs [LeftAileronRef LeftAileron]:entity [RightAileronRef RightAileron]:entity [TailLRef TailRRef TailplaneL TailplaneR]:entity [RudderRef Rudder]:entity
 @persist [Aimpos]:vector [Gunner]:entity
-@persist [Operator]:entity
+@persist [WS AD LR]:number [Operator]:entity
 @persist [LAI RAI TALI TARI RI]:number
 @persist [DEBUG]:number
 @persist [VERSION]:string
@@ -56,6 +56,10 @@ if(first())
     DEBUG = 1 # Default: 0
 
     FREQUENCY_OPERATOR_QUERY = 1000 # Default: 1000 Queries the Pilot set and MILCAN for an operator.
+
+
+
+    #include "milKeysLib"
 
 
 
@@ -138,6 +142,32 @@ elseif(clk("operator_query"))
 {
     timer("operator_query", Operator ? FREQUENCY_OPERATOR_QUERY : FREQUENCY_OPERATOR_QUERY >> 1)
     Operator = Seat:driver() ? Seat:driver() : Gunner
+}
+
+
+
+event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
+{
+    if(Keyer == Operator & !Operator:isTyping() & Operator:inVehicle())
+    {
+        switch(Key)
+        {
+            case MilKL_KEYS["AIRCRAFT-PITCH-UP",string],
+            case MilKL_KEYS["AIRCRAFT-PITCH-DOWN",string],
+                WS = Pressed ? (Key == MilKL_KEYS["AIRCRAFT-PITCH-UP",string]) - (Key == MilKL_KEYS["AIRCRAFT-PITCH-DOWN",string]) : 0
+            break
+
+            case MilKL_KEYS["AIRCRAFT-ROLL-LEFT",string],
+            case MilKL_KEYS["AIRCRAFT-ROLL-RIGHT",string],
+                AD = Pressed ? (Key == MilKL_KEYS["AIRCRAFT-ROLL-LEFT",string]) - (Key == MilKL_KEYS["AIRCRAFT-ROLL-RIGHT",string]) : 0
+            break
+
+            case MilKL_KEYS["AIRCRAFT-YAW-LEFT",string],
+            case MilKL_KEYS["AIRCRAFT-YAW-RIGHT",string],
+                LR = Pressed ? (Key == MilKL_KEYS["AIRCRAFT-YAW-LEFT",string]) - (Key == MilKL_KEYS["AIRCRAFT-YAW-RIGHT",string]) : 0
+            break
+        }
+    }
 }
 
 
