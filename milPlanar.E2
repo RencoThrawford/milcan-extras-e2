@@ -2,7 +2,7 @@
 @inputs [MILCAN]:table [Base Seat]:entity [Cam]:wirelink
 @inputs [LeftAileronRef LeftAileron]:entity [RightAileronRef RightAileron]:entity [TailLRef TailRRef TailplaneL TailplaneR]:entity [RudderRef Rudder]:entity
 @persist [Aimpos]:vector [Gunner]:entity
-@persist [WS AD LR]:number [Safety Started]:number [Operator]:entity
+@persist [WS AD LR TH]:number [Safety Started]:number [Operator]:entity
 @persist [LAI RAI TALI TARI RI]:number
 @persist [DEBUG]:number
 @persist [VERSION]:string
@@ -166,6 +166,11 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             case MilKL_KEYS["AIRCRAFT-YAW-LEFT",string],
             case MilKL_KEYS["AIRCRAFT-YAW-RIGHT",string],
                 LR = Pressed ? (Key == MilKL_KEYS["AIRCRAFT-YAW-LEFT",string]) - (Key == MilKL_KEYS["AIRCRAFT-YAW-RIGHT",string]) : 0
+            break
+
+            case MilKL_KEYS["AIRCRAFT-THRUST-UP",string],
+            case MilKL_KEYS["AIRCRAFT-THRUST-DOWN",string],
+                TH = Pressed ? (Key == MilKL_KEYS["AIRCRAFT-THRUST-UP",string]) - (Key == MilKL_KEYS["AIRCRAFT-THRUST-DOWN",string]) : 0
             break
 
             case MilKL_KEYS["SAFETY",string],
