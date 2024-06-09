@@ -70,7 +70,7 @@ if(first())
 
     Gear = 1 # Default: 1
 
-    DEBUG = 1 # Default: 0
+    DEBUG = 0 # Default: 0
 
     FREQUENCY_OPERATOR_QUERY = 1000 # Default: 1000 Queries the Pilot set and MILCAN for an operator.
     FREQUENCY_CONTROL = 75 # Default: 75 Moves all of your control surfaces and processed user input
