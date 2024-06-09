@@ -4,7 +4,7 @@
 @persist [Aimpos]:vector [Gunner]:entity
 @persist [WS AD LR TH]:number [Pitch Roll Yaw Thrust]:number [Safety Started]:number [Ready]:number [Operator]:entity
 @persist [LAI RAI TALI TARI RI]:number [LAE RAE TALE TARE RE]:entity
-@persist [SMOOTHER THRUST DEBUG]:number [DEPLOY_LEFTAILERON DEPLOY_RIGHTAILERON DEPLOY_LEFTTAILPLANE DEPLOY_RIGHTTAILPLANE DEPLOY_RUDDER]:angle
+@persist [SMOOTHER THRUST DEBUG]:number [DEPLOY_LEFTAILERON DEPLOY_RIGHTAILERON DEPLOY_LEFTTAILPLANE DEPLOY_RIGHTTAILPLANE DEPLOY_RUDDER]:angle [SOUND_ENGINE]:string
 @persist [VERSION]:string
 @persist [FREQUENCY_OPERATOR_QUERY FREQUENCY_CONTROL]:number
 @trigger [MILCAN]
@@ -64,6 +64,8 @@ if(first())
     DEPLOY_RUDDER = ang(0, 0, 15) # Default: ang(0, 0, 15)
 
     THRUST = 60 # Default: 60
+
+    SOUND_ENGINE = "acf_base/engines/turbine_medium.wav" # Default: "acf_base/engines/turbine_medium.wav"
 
     DEBUG = 1 # Default: 0
 
@@ -168,6 +170,7 @@ elseif(clk("control"))
     holoAng(RI, RudderRef:toWorld(DEPLOY_RUDDER*Yaw))
 
     Base:applyForce(((Base:forward()*Base:mass())*THRUST)*Thrust)
+    soundPitch("engine", lerp(100, 180, Thrust), 1)
 }
 
 
@@ -219,7 +222,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["IGNITION",string],
-                if(Safety) {Started = Pressed ? !Started : Started if(Started) {timer("control", FREQUENCY_CONTROL)} else{stoptimer("control")}}
+                if(Safety) {Started = Pressed ? !Started : Started if(Started) {timer("control", FREQUENCY_CONTROL) soundPlay("engine", 0, "acf_base/engines/turbine_medium.wav")} else{stoptimer("control") soundStop("engine")}}
             break
         }
     }
