@@ -16,7 +16,7 @@ E2 By:
 
 
 
-///// VERSION LOG \\\\\\
+///// VERSION LOG \\\\\\#
 V0 (2024-06-08):
     Initial Development
 
@@ -241,7 +241,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["IGNITION",string],
-                if(Safety) {Started = Pressed ? !Started : Started if(Started) {timer("control", FREQUENCY_CONTROL) soundPlay("engine", 0, "acf_base/engines/turbine_medium.wav")} else{stoptimer("control") soundStop("engine")}}
+                if(Safety) {Started = Pressed ? !Started : Started if(Started) {timer("control", FREQUENCY_CONTROL) soundPlay("engine", 0, SOUND_ENGINE)} else{stoptimer("control") soundStop("engine")}}
             break
 
             case MilKL_KEYS["LANDING_GEAR",string],
