@@ -1,7 +1,7 @@
 @name milPlanar
 @inputs [MILCAN]:table [Base Seat]:entity [Cam]:wirelink
 @inputs [LeftAileronRef LeftAileron]:entity [RightAileronRef RightAileron]:entity [TailLRef TailRRef TailplaneL TailplaneR]:entity [RudderRef Rudder]:entity
-@persist [Aimpos]:vector [Gunner]:entity
+@persist [Aimpos]:vector [Gunner]:entity [Self]:array
 @persist [WS AD LR TH]:number [Pitch Roll Yaw Thrust]:number [Safety Started]:number [Ready]:number [Operator]:entity
 @persist [LAI RAI TALI TARI RI]:number [LAE RAE TALE TARE RE]:entity
 @persist [SMOOTHER THRUST DEBUG]:number [DEPLOY_LEFTAILERON DEPLOY_RIGHTAILERON DEPLOY_LEFTTAILPLANE DEPLOY_RIGHTTAILPLANE DEPLOY_RUDDER]:angle [SOUND_ENGINE]:string
@@ -80,6 +80,7 @@ if(first())
 
     Operator = Seat:driver()
     Started=Pitch=WS=Yaw=LR=Roll=AD=Ready=TH=Thrust = 0
+    Self = ->MILCAN ? MILCAN["SELF", array] : Base:getConnectedEntities()
 
 
 
@@ -137,6 +138,7 @@ if(first())
         {
             Aimpos = MILCAN["AIMPOS", vector]
             Gunner = MILCAN["GUNNER", entity]
+            Self = MILCAN["SELF", array]
         }
     }
 
@@ -237,6 +239,29 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 
             case MilKL_KEYS["IGNITION",string],
                 if(Safety) {Started = Pressed ? !Started : Started if(Started) {timer("control", FREQUENCY_CONTROL) soundPlay("engine", 0, "acf_base/engines/turbine_medium.wav")} else{stoptimer("control") soundStop("engine")}}
+            break
+        }
+    }
+}
+
+
+event chat(Chatter:entity, Message:string, _:number)
+{
+    if(Chatter == Operator)
+    {
+        local Split = Message:lower():explode(" ")
+        switch(Split[1,string])
+        {
+            case "freezeself",
+            case "fs",
+                foreach(_:number, E:entity = Self)
+                {
+                    #ifdef entity:propFreeze(number)
+                        E:propFreeze(Split[2,string]:toNumber())
+                    #endif
+
+                    hideChat(1)
+                }
             break
         }
     }
