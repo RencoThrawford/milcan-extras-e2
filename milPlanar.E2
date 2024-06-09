@@ -2,11 +2,11 @@
 @inputs [MILCAN]:table [Base Seat]:entity [Cam]:wirelink
 @inputs [LeftAileronRef LeftAileron]:entity [RightAileronRef RightAileron]:entity [TailLRef TailRRef TailplaneL TailplaneR]:entity [RudderRef Rudder]:entity
 @persist [Aimpos]:vector [Gunner]:entity
-@persist [WS AD LR TH]:number [Safety Started]:number [Operator]:entity
+@persist [WS AD LR TH]:number [Pitch Roll Yaw Thrust]:number [Safety Started]:number [Operator]:entity
 @persist [LAI RAI TALI TARI RI]:number
-@persist [DEBUG]:number
+@persist [SMOOTHER DEBUG]:number
 @persist [VERSION]:string
-@persist [FREQUENCY_OPERATOR_QUERY]:number
+@persist [FREQUENCY_OPERATOR_QUERY FREQUENCY_CONTROL]:number
 @trigger [MILCAN]
 #[
 ///// CREDITS \\\\\
@@ -45,6 +45,8 @@ Cam Settings -
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    SMOOTHER = 0.15 # Default: 0.15
+
     local OFFSET_LEFTAILERON = vec(0, 9, 0) # Default: vec(0, 9, 0)
     local OFFSET_RIGHTAILERON = vec(0, 9, 0) # Default: vec(0, 9, 0)
 
@@ -56,6 +58,7 @@ if(first())
     DEBUG = 1 # Default: 0
 
     FREQUENCY_OPERATOR_QUERY = 1000 # Default: 1000 Queries the Pilot set and MILCAN for an operator.
+    FREQUENCY_CONTROL = 75 # Default: 75 Moves all of your control surfaces and processed user input
 
 
 
@@ -64,7 +67,7 @@ if(first())
 
 
     Operator = Seat:driver()
-    Started = 0
+    Started=Pitch=WS=Yaw=LR=Roll=AD = 0
 
 
 
@@ -138,6 +141,15 @@ if(first())
 }
 
 
+elseif(clk("control"))
+{
+    timer("control", FREQUENCY_CONTROL)
+
+    Pitch += clamp(WS-Pitch, -SMOOTHER, SMOOTHER)
+    Yaw += clamp(LR-Yaw, -SMOOTHER, SMOOTHER)
+    Roll += clamp(AD-Roll, -SMOOTHER, SMOOTHER)
+}
+
 
 elseif(clk("operator_query"))
 {
@@ -178,7 +190,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["IGNITION",string],
-                if(Safety) {Started = Pressed ? !Started : Started}
+                if(Safety) {Started = Pressed ? !Started : Started if(Started) {timer("control", FREQUENCY_CONTROL)}}
             break
         }
     }
