@@ -140,6 +140,18 @@ if(first())
         }
     }
 
+    #[Outputs everything to the bus.
+    ]#
+    function void milCANOut()
+    {
+        if(->MILCAN)
+        {
+            MILCAN["DRIVER", entity] = Operator
+            MILCAN["THRUST", number] = Thrust
+            MILCAN["PILOT_INPUT", angle] = ang(WS, LR, AD)
+        }
+    }
+
 
 
     #// FINALIZATION \\#
@@ -171,6 +183,8 @@ elseif(clk("control"))
 
     Base:applyForce(((Base:forward()*Base:mass())*THRUST)*Thrust)
     soundPitch("engine", lerp(100, 180, Thrust), 1)
+
+    milCANOut()
 }
 
 
