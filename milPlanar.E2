@@ -1,6 +1,7 @@
 @name milPlanar
 @inputs [MILCAN]:table [Base Seat]:entity [Cam]:wirelink
 @inputs [LeftAileronRef LeftAileron]:entity [RightAileronRef RightAileron]:entity [TailLRef TailRRef TailplaneL TailplaneR]:entity [RudderRef Rudder]:entity
+@persist [LAI RAI TALI TARI RI]:number
 @persist [DEBUG]:number
 @persist [VERSION]:string
 @trigger [MILCAN]
@@ -59,6 +60,7 @@ if(first())
         {
             holoCreate(Index, LeftAileron:toWorld(OFFSET_LEFTAILERON), DEBUG ? vec(0.5) : vec(0), LeftAileronRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
             holoParent(Index, Base)
+            LAI = Index
             Index++
         }
 
@@ -66,6 +68,7 @@ if(first())
         {
             holoCreate(Index, RightAileron:toWorld(OFFSET_RIGHTAILERON), DEBUG ? vec(0.5) : vec(0), RightAileronRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
             holoParent(Index, Base)
+            RAI = Index
             Index++
         }
 
@@ -73,6 +76,7 @@ if(first())
         {
             holoCreate(Index, TailplaneL:toWorld(OFFSET_LEFTTAILPLANE), DEBUG ? vec(0.5) : vec(0), TailLRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
             holoParent(Index, Base)
+            TALI = Index
             Index++
         }
 
@@ -80,6 +84,7 @@ if(first())
         {
             holoCreate(Index, TailplaneR:toWorld(OFFSET_RIGHTTAILPLANE), DEBUG ? vec(0.5) : vec(0), TailRRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
             holoParent(Index, Base)
+            TARI = Index
             Index++
         }
 
@@ -87,6 +92,7 @@ if(first())
         {
             holoCreate(Index, Rudder:toWorld(OFFSET_RUDDER), DEBUG ? vec(0.5) : vec(0), RudderRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
             holoParent(Index, Base)
+            RI = Index
             Index++
         }
     }
