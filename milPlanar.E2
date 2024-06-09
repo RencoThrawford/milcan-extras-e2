@@ -161,6 +161,7 @@ if(first())
 
     #// FINALIZATION \\#
     timer("operator_query", FREQUENCY_OPERATOR_QUERY)
+    milCANOut()
 
 
 
