@@ -55,13 +55,13 @@ if(first())
 
     local OFFSET_RUDDER = vec(0, 15, 0) # Default: vec(0, 15, 0)
 
-    DEPLOY_LEFTAILERON = ang(0, 0, 45)   # Default: ang(0, 0, 45)
-    DEPLOY_RIGHTAILERON = ang(0, 0, -45) # Default: ang(0, 0, -45)
+    DEPLOY_LEFTAILERON = ang(0, 0, -5)   # Default: ang(0, 0, -5)
+    DEPLOY_RIGHTAILERON = ang(0, 0, 5) # Default: ang(0, 0, 5)
 
     DEPLOY_LEFTTAILPLANE = ang(45, 0, 0) # Default: ang(45, 0, 0)
     DEPLOY_RIGHTTAILPLANE = ang(45, 0, 0) # Default: ang(45, 0, 0)
 
-    DEPLOY_RUDDER = ang(0, 0, 45) # Default: ang(0, 0, 45)
+    DEPLOY_RUDDER = ang(0, 0, 15) # Default: ang(0, 0, 15)
 
     THRUST = 60 # Default: 60
 
