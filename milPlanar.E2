@@ -2,6 +2,7 @@
 @inputs [MILCAN]:table [Base Seat]:entity [Cam]:wirelink
 @inputs [LeftAileronRef LeftAileron]:entity [RightAileronRef RightAileron]:entity [TailLRef TailRRef TailplaneL TailplaneR]:entity [RudderRef Rudder]:entity
 @persist [Aimpos]:vector [Gunner]:entity [Self]:array
+@persist [Gear]:number
 @persist [WS AD LR TH]:number [Pitch Roll Yaw Thrust]:number [Safety Started]:number [Ready]:number [Operator]:entity
 @persist [LAI RAI TALI TARI RI]:number [LAE RAE TALE TARE RE]:entity
 @persist [SMOOTHER THRUST DEBUG]:number [DEPLOY_LEFTAILERON DEPLOY_RIGHTAILERON DEPLOY_LEFTTAILPLANE DEPLOY_RIGHTTAILPLANE DEPLOY_RUDDER]:angle [SOUND_ENGINE]:string
@@ -66,6 +67,8 @@ if(first())
     THRUST = 60 # Default: 60
 
     SOUND_ENGINE = "acf_base/engines/turbine_medium.wav" # Default: "acf_base/engines/turbine_medium.wav"
+
+    Gear = 1 # Default: 1
 
     DEBUG = 1 # Default: 0
 
@@ -239,6 +242,10 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 
             case MilKL_KEYS["IGNITION",string],
                 if(Safety) {Started = Pressed ? !Started : Started if(Started) {timer("control", FREQUENCY_CONTROL) soundPlay("engine", 0, "acf_base/engines/turbine_medium.wav")} else{stoptimer("control") soundStop("engine")}}
+            break
+
+            case MilKL_KEYS["LANDING_GEAR",string],
+                Gear = Pressed ? !Gear : Gear
             break
         }
     }
