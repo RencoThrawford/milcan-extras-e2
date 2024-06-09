@@ -2,8 +2,8 @@
 @inputs [MILCAN]:table [Base Seat]:entity [Cam]:wirelink
 @inputs [LeftAileronRef LeftAileron]:entity [RightAileronRef RightAileron]:entity [TailLRef TailRRef TailplaneL TailplaneR]:entity [RudderRef Rudder]:entity
 @persist [Aimpos]:vector [Gunner]:entity [Self]:array
-@persist [Gear]:number
-@persist [WS AD LR TH]:number [Pitch Roll Yaw Thrust]:number [Safety Started]:number [Ready]:number [Operator]:entity
+@persist [Gear]:number [WS AD LR]:number [Operator]:entity
+@persist [TH]:number [Safety]:number [Pitch Roll Yaw Thrust]:number [Started]:number [Ready]:number 
 @persist [LAI RAI TALI TARI RI]:number [LAE RAE TALE TARE RE]:entity
 @persist [SMOOTHER THRUST DEBUG]:number [DEPLOY_LEFTAILERON DEPLOY_RIGHTAILERON DEPLOY_LEFTTAILPLANE DEPLOY_RIGHTTAILPLANE DEPLOY_RUDDER]:angle [SOUND_ENGINE]:string
 @persist [VERSION]:string
@@ -152,7 +152,6 @@ if(first())
         if(->MILCAN)
         {
             MILCAN["DRIVER", entity] = Operator
-            MILCAN["THRUST", number] = Thrust
             MILCAN["GEAR",number] = Gear
             MILCAN["PILOT_INPUT", angle] = ang(WS, LR, AD)
         }
