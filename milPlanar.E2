@@ -77,7 +77,7 @@ if(first())
 
 
     Operator = Seat:driver()
-    Started=Pitch=WS=Yaw=LR=Roll=AD=Ready = 0
+    Started=Pitch=WS=Yaw=LR=Roll=AD=Ready=TH=Thrust = 0
 
 
 
@@ -158,6 +158,8 @@ elseif(clk("control"))
     Pitch += clamp(WS-Pitch, -SMOOTHER, SMOOTHER)
     Yaw += clamp(LR-Yaw, -SMOOTHER, SMOOTHER)
     Roll += clamp(AD-Roll, -SMOOTHER, SMOOTHER)
+    Thrust += TH!=0 ? clamp(TH-Thrust, -SMOOTHER, SMOOTHER) : 0
+    Thrust = clamp(Thrust, 0, 1) # Braindead, I know.
 
     holoAng(LAI, LeftAileronRef:toWorld(DEPLOY_LEFTAILERON*Roll))
     holoAng(RAI, RightAileronRef:toWorld(DEPLOY_RIGHTAILERON*Roll))
@@ -165,7 +167,7 @@ elseif(clk("control"))
     holoAng(TARI, TailRRef:toWorld(DEPLOY_RIGHTTAILPLANE*Pitch))
     holoAng(RI, RudderRef:toWorld(DEPLOY_RUDDER*Yaw))
 
-    Base:applyForce((Base:forward()*Base:mass())*THRUST)
+    Base:applyForce(((Base:forward()*Base:mass())*THRUST)*Thrust)
 }
 
 
