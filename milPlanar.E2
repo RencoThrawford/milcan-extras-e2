@@ -1,6 +1,7 @@
 @name milPlanar
 @inputs [MILCAN]:table [Base Seat]:entity [Cam]:wirelink
 @inputs [LeftAileronRef LeftAileron]:entity [RightAileronRef RightAileron]:entity [TailLRef TailRRef TailplaneL TailplaneR]:entity [RudderRef Rudder]:entity
+@persist [Aimpos]:vector [Gunner]:entity
 @persist [LAI RAI TALI TARI RI]:number
 @persist [DEBUG]:number
 @persist [VERSION]:string
@@ -99,7 +100,24 @@ if(first())
 
 
 
+    #[Grabs everything from the bus and stores it in global variables.
+    ]#
+    function void milCANIn()
+    {
+        if(->MILCAN)
+        {
+            Aimpos = MILCAN["AIMPOS", vector]
+            Gunner = MILCAN["GUNNER", entity]
+        }
+    }
+
+
+
     #// VERSION \\#
     VERSION = "v0"
     setName("milPlanar "+VERSION)
 }
+
+
+
+milCANIn()
