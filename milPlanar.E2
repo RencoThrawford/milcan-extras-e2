@@ -153,6 +153,7 @@ if(first())
         {
             MILCAN["DRIVER", entity] = Operator
             MILCAN["THRUST", number] = Thrust
+            MILCAN["GEAR",number] = Gear
             MILCAN["PILOT_INPUT", angle] = ang(WS, LR, AD)
         }
     }
