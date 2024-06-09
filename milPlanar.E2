@@ -217,7 +217,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["IGNITION",string],
-                if(Safety) {Started = Pressed ? !Started : Started if(Started) {timer("control", FREQUENCY_CONTROL)}}
+                if(Safety) {Started = Pressed ? !Started : Started if(Started) {timer("control", FREQUENCY_CONTROL)} else{stoptimer("control")}}
             break
         }
     }
