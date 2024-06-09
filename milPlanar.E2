@@ -2,8 +2,8 @@
 @inputs [MILCAN]:table [Base Seat]:entity [Cam]:wirelink
 @inputs [LeftAileronRef LeftAileron]:entity [RightAileronRef RightAileron]:entity [TailLRef TailRRef TailplaneL TailplaneR]:entity [RudderRef Rudder]:entity
 @persist [Aimpos]:vector [Gunner]:entity
-@persist [WS AD LR TH]:number [Pitch Roll Yaw Thrust]:number [Safety Started]:number [Operator]:entity
-@persist [LAI RAI TALI TARI RI]:number
+@persist [WS AD LR TH]:number [Pitch Roll Yaw Thrust]:number [Safety Started]:number [Ready]:number [Operator]:entity
+@persist [LAI RAI TALI TARI RI]:number [LAE RAE TALE TARE RE]:entity
 @persist [SMOOTHER THRUST DEBUG]:number [DEPLOY_LEFTAILERON DEPLOY_RIGHTAILERON DEPLOY_LEFTTAILPLANE DEPLOY_RIGHTTAILPLANE DEPLOY_RUDDER]:angle
 @persist [VERSION]:string
 @persist [FREQUENCY_OPERATOR_QUERY FREQUENCY_CONTROL]:number
@@ -77,7 +77,7 @@ if(first())
 
 
     Operator = Seat:driver()
-    Started=Pitch=WS=Yaw=LR=Roll=AD = 0
+    Started=Pitch=WS=Yaw=LR=Roll=AD=Ready = 0
 
 
 
@@ -86,7 +86,7 @@ if(first())
     {
         if(->LeftAileronRef & ->LeftAileron)
         {
-            holoCreate(Index, LeftAileron:toWorld(OFFSET_LEFTAILERON), DEBUG ? vec(0.5) : vec(0), LeftAileronRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
+            LAE = holoCreate(Index, LeftAileron:toWorld(OFFSET_LEFTAILERON), DEBUG ? vec(0.5) : vec(0), LeftAileronRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
             holoParent(Index, Base)
             LAI = Index
             Index++
@@ -94,7 +94,7 @@ if(first())
 
         if(->RightAileronRef & ->RightAileron)
         {
-            holoCreate(Index, RightAileron:toWorld(OFFSET_RIGHTAILERON), DEBUG ? vec(0.5) : vec(0), RightAileronRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
+            RAE = holoCreate(Index, RightAileron:toWorld(OFFSET_RIGHTAILERON), DEBUG ? vec(0.5) : vec(0), RightAileronRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
             holoParent(Index, Base)
             RAI = Index
             Index++
@@ -102,7 +102,7 @@ if(first())
 
         if(->TailLRef & ->TailplaneL)
         {
-            holoCreate(Index, TailplaneL:toWorld(OFFSET_LEFTTAILPLANE), DEBUG ? vec(0.5) : vec(0), TailLRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
+            TALE = holoCreate(Index, TailplaneL:toWorld(OFFSET_LEFTTAILPLANE), DEBUG ? vec(0.5) : vec(0), TailLRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
             holoParent(Index, Base)
             TALI = Index
             Index++
@@ -110,7 +110,7 @@ if(first())
 
         if(->TailRRef & ->TailplaneR)
         {
-            holoCreate(Index, TailplaneR:toWorld(OFFSET_RIGHTTAILPLANE), DEBUG ? vec(0.5) : vec(0), TailRRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
+            TARE = holoCreate(Index, TailplaneR:toWorld(OFFSET_RIGHTTAILPLANE), DEBUG ? vec(0.5) : vec(0), TailRRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
             holoParent(Index, Base)
             TARI = Index
             Index++
@@ -118,7 +118,7 @@ if(first())
 
         if(->RudderRef & ->Rudder)
         {
-            holoCreate(Index, Rudder:toWorld(OFFSET_RUDDER), DEBUG ? vec(0.5) : vec(0), RudderRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
+            RE = holoCreate(Index, Rudder:toWorld(OFFSET_RUDDER), DEBUG ? vec(0.5) : vec(0), RudderRef:toWorld(ang(0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
             holoParent(Index, Base)
             RI = Index
             Index++
@@ -173,6 +173,15 @@ elseif(clk("operator_query"))
 {
     timer("operator_query", Operator ? FREQUENCY_OPERATOR_QUERY : FREQUENCY_OPERATOR_QUERY >> 1)
     Operator = Seat:driver() ? Seat:driver() : Gunner
+    if(Operator & !Ready)
+    {
+        LeftAileron:parentTo(LAE)
+        RightAileron:parentTo(RAE)
+        TailplaneL:parentTo(TALE)
+        TailplaneR:parentTo(TARE)
+        Rudder:parentTo(RE)
+        Ready = 1
+    }
 }
 
 
